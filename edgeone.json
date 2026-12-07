@@ -28,7 +28,7 @@
     {
       "name": "daily-pq-batch",
       "cron": "15 3 * * *",
-      "path": "/api/cron",
+      "path": "/eo/cron",
       "method": "POST",
       "timezone": "Asia/Shanghai",
       "payload": {

@@ -10,7 +10,7 @@
 
 1. 常见网站榜单（V2EX [t/1262612](https://www.v2ex.com/t/1262612) 18 站 + 少量补充）
 2. 浏览器自检（浏览器直连 Cloudflare trace，不经本站转发）
-3. 每日定时批测：Go `crypto/tls` 探测 → Edge Function 写 KV → 前端读 `/api/results`
+3. 每日定时批测：Go `crypto/tls` 探测 → Edge Function 写 KV → 前端读 `/eo/results`
 4. 「提交域名」只入次日队列，**不做即时扫描**
 
 ## 本地预览
@@ -39,9 +39,9 @@ node scripts/local-server.mjs
 |------|------|------|
 | 静态前端 | `public/` | 榜单、自检、提交表单 |
 | 种子/结果 | `public/data/*.json` | 本地种子；云上 KV 优先 |
-| Edge Functions | `functions/api/*.js` | `results` / `submit` / `cron`（可读写 KV） |
-| Cloud Functions (Go) | `cloud-functions/api/probe.go` | 真实 TLS 探测 |
-| 定时任务 | `edgeone.json` → `schedules` | 每天 03:15 Asia/Shanghai → `POST /api/cron` |
+| Edge Functions | `functions/eo/*.js` | `results` / `submit` / `cron`（可读写 KV） |
+| Cloud Functions (Go) | `cloud-functions/eo/probe.go` | 真实 TLS 探测 |
+| 定时任务 | `edgeone.json` → `schedules` | 每天 03:15 Asia/Shanghai → `POST /eo/cron` |
 
 说明：EdgeOne **KV 仅 Edge Functions 可用**，故 cron 在 JS 里调 `/api/probe`（Go）再写 KV。
 
@@ -62,28 +62,28 @@ node scripts/local-server.mjs
 ### 2. 绑定 KV
 
 1. 控制台 → KV → 建命名空间（如 `pqtls`）
-2. 项目 → KV 存储 → 绑定，**变量名必须为 `pqtls_kv`**（与 `functions/api/*.js` 一致）
+2. 项目 → KV 存储 → 绑定，**变量名必须为 `pqtls_kv`**（与 `functions/eo/*.js` 一致）
 
 ### 3. 环境变量（可选）
 
-- `CRON_SECRET`：若设置，则 `/api/cron` 需要请求头 `x-cron-secret`（schedules 默认不带时请先别设，或改用平台支持的密钥注入方式）
+- `CRON_SECRET`：若设置，则 `/eo/cron` 需要请求头 `x-cron-secret`（schedules 默认不带时请先别设，或改用平台支持的密钥注入方式）
 
 ### 4. 部署命令
 
-在仓库根目录：
+**不要**直接 `makers deploy .` 上传含 `cloud-functions/pkg` 的源码树：EdgeOne Go Handler 模式会把非 `package handler` 的包编挂掉。请用脚本打扁平包：
 
 ```bash
 # 勿把 token 打进日志
-npx -y edgeone@1.6.41 makers deploy . -n pq-tls-checker -a global -e production -t "$EDGEONE_API_TOKEN"
+./scripts/deploy-edgeone.sh
 ```
 
-首次也可用：
+脚本会：拷贝 `public/` + `functions/` + 把探测逻辑扁平进单个 `cloud-functions/api/probe.go` 后部署。
 
-```bash
-edgeone makers create pq-tls-checker   # 若 CLI 支持
-# 或控制台新建后
-edgeone makers deploy . -n pq-tls-checker -a global -e production -t "$EDGEONE_API_TOKEN"
-```
+项目 ID 示例：`makers-eb5tqudufce0`（名称 `pq-tls-checker`）。
+
+API 路径：
+- Go 探测：`/api/probe`
+- Edge Functions：`/eo/results`、`/eo/submit`、`/eo/cron`（避开与 Go `/api/*` 冲突）
 
 ### 5. DNS（需你本人确认后操作）
 
@@ -105,7 +105,7 @@ edgeone makers deploy . -n pq-tls-checker -a global -e production -t "$EDGEONE_A
 
 ```
 public/                 前端与种子 JSON
-functions/api/          Edge Functions
+functions/eo/          Edge Functions
 cloud-functions/        Go 探测与 /api/probe
 scripts/local-server.mjs 本地预览
 edgeone.json            输出目录、schedules、Go maxDuration

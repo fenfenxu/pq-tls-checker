@@ -65,7 +65,7 @@ async function loadBoard() {
   const body = document.getElementById('board-body')
   let data
   try {
-    let res = await fetch('/api/results', { cache: 'no-store' })
+    let res = await fetch('/eo/results', { cache: 'no-store' })
     if (!res.ok) res = await fetch('/data/results.json', { cache: 'no-store' })
     data = await res.json()
   } catch (e) {
@@ -101,7 +101,7 @@ async function submitHost(ev) {
   const host = document.getElementById('submit-host').value
   msg.textContent = '提交中…'
   try {
-    const res = await fetch('/api/submit', {
+    const res = await fetch('/eo/submit', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ host }),

@@ -19,7 +19,12 @@ function readQueue() {
 function writeQueue(q) { fs.writeFileSync(queueFile, JSON.stringify(q, null, 2)) }
 
 function send(res, status, body, type = 'application/json; charset=utf-8') {
-  const data = typeof body === 'string' ? body : JSON.stringify(body)
+  let data = body
+  if (Buffer.isBuffer(body) || typeof body === 'string') {
+    data = body
+  } else {
+    data = JSON.stringify(body)
+  }
   res.writeHead(status, {
     'content-type': type,
     'cache-control': 'no-store',
@@ -47,14 +52,14 @@ const server = http.createServer(async (req, res) => {
     return res.end()
   }
 
-  if (u.pathname === '/api/results') {
+  if (u.pathname === '/eo/results' || u.pathname === '/api/results') {
     const raw = fs.readFileSync(path.join(publicDir, 'data/results.json'), 'utf8')
     const doc = JSON.parse(raw)
     doc.source = doc.source || 'local-static'
     return send(res, 200, doc)
   }
 
-  if (u.pathname === '/api/submit' && req.method === 'POST') {
+  if (u.pathname === '/eo/submit' || u.pathname === '/api/submit' && req.method === 'POST') {
     let body = ''
     for await (const chunk of req) body += chunk
     let host = ''
@@ -71,7 +76,7 @@ const server = http.createServer(async (req, res) => {
     return send(res, 200, { ok: true, queued: true, host, message: '已加入本地模拟队列（次日批次）' })
   }
 
-  if (u.pathname === '/api/cron') {
+  if (u.pathname === '/eo/cron' || u.pathname === '/api/cron') {
     return send(res, 200, {
       ok: true,
       message: '本地模拟：请运行 go run ./cmd/pqscan 更新 public/data/results.json；云上 cron 会调 /api/probe 并写 KV',
