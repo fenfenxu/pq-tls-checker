@@ -1,0 +1,27 @@
+{
+  "hosts": [
+    "cloudflare.com",
+    "google.com",
+    "openai.com",
+    "apple.com",
+    "x.com",
+    "news.ycombinator.com",
+    "aws.amazon.com",
+    "github.com",
+    "v2ex.com",
+    "zhihu.com",
+    "juejin.cn",
+    "bilibili.com",
+    "aliyun.com",
+    "cloud.tencent.com",
+    "baidu.com",
+    "taobao.com",
+    "weixin.qq.com",
+    "deepseek.com",
+    "qcloud.com",
+    "huaweicloud.com",
+    "volcengine.com",
+    "microsoft.com"
+  ],
+  "notes": "First 18 from V2EX t/1262612; extras are common CN cloud / large sites."
+}

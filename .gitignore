@@ -1,0 +1,8 @@
+.local-mock/
+.DS_Store
+node_modules/
+*.log
+.env
+.env.*
+!.env.example
+cloud-functions/pqscan

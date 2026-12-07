@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>后量子 TLS 检测 — X25519MLKEM768</title>
+  <meta name="description" content="检测常见网站是否支持 TLS 1.3 后量子混合密钥交换（RFC 10024），以及你的浏览器是否协商到 PQ kex。" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <h1>后量子 TLS 检测</h1>
+      <p class="lede">
+        测的是 <strong>TLS 1.3 混合密钥交换</strong>（主要是 <code>X25519MLKEM768</code>，RFC 10024），
+        <strong>不是</strong>证书算法。多数已支持的站点仍在用 ECDSA P-256 / RSA 2048 证书。
+      </p>
+    </header>
+
+    <section class="card" id="browser-check">
+      <h2>浏览器自检</h2>
+      <p>从<strong>你的浏览器</strong>直接请求 Cloudflare 的 <code>/cdn-cgi/trace</code>（跨域已允许 <code>Access-Control-Allow-Origin: *</code>），读取本次连接的 <code>kex=</code>。不会经过本站服务器转发。</p>
+      <button type="button" id="btn-browser" class="btn">检测我的浏览器</button>
+      <pre id="browser-out" class="out" hidden></pre>
+    </section>
+
+    <section class="card">
+      <h2>常见网站榜单</h2>
+      <p class="meta" id="board-meta">加载中…</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>网站</th>
+              <th>X25519MLKEM768</th>
+              <th>SecP256r1MLKEM768</th>
+              <th>TLS</th>
+              <th>证书公钥</th>
+              <th>检测时间</th>
+            </tr>
+          </thead>
+          <tbody id="board-body"></tbody>
+        </table>
+      </div>
+      <p class="footnote">检测方法：Go <code>crypto/tls</code> 仅 offer 目标 group；握手成功且协商组名匹配才算支持。落到 TLS 1.2 或 handshake failure 算不支持。</p>
+    </section>
+
+    <section class="card">
+      <h2>提交域名（次日批次）</h2>
+      <p>一期不做任意域名即时扫描。校验通过后进入次日定时批次队列。</p>
+      <form id="submit-form" class="row">
+        <input id="submit-host" name="host" type="text" placeholder="example.com" autocomplete="off" required />
+        <button type="submit" class="btn">加入队列</button>
+      </form>
+      <p id="submit-msg" class="msg" role="status"></p>
+    </section>
+
+    <footer class="foot">
+      <p>种子榜单参考 <a href="https://www.v2ex.com/t/1262612" rel="noopener">V2EX 帖</a>。源码见仓库 README。预定域名 <code>pqtls.ganhai.cloud</code>。</p>
+    </footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

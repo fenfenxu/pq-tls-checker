@@ -1,0 +1,39 @@
+{
+  "name": "pq-tls-checker",
+  "outputDirectory": "public",
+  "nodeVersion": "20.18.0",
+  "headers": [
+    {
+      "source": "/*",
+      "key": "X-Content-Type-Options",
+      "value": "nosniff"
+    },
+    {
+      "source": "/*",
+      "key": "X-Frame-Options",
+      "value": "DENY"
+    },
+    {
+      "source": "/data/*",
+      "key": "Cache-Control",
+      "value": "public, max-age=300"
+    }
+  ],
+  "cloudFunctions": {
+    "go": {
+      "maxDuration": 120
+    }
+  },
+  "schedules": [
+    {
+      "name": "daily-pq-batch",
+      "cron": "15 3 * * *",
+      "path": "/api/cron",
+      "method": "POST",
+      "timezone": "Asia/Shanghai",
+      "payload": {
+        "source": "schedule"
+      }
+    }
+  ]
+}

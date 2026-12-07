@@ -1,0 +1,228 @@
+{
+  "generated_at": "2026-12-07T12:57:56+08:00",
+  "method": "go crypto/tls exclusive CurvePreferences",
+  "results": [
+    {
+      "host": "cloudflare.com",
+      "support_x25519_mlkem768": true,
+      "support_secp256r1_mlkem768": false,
+      "tls_version": "TLS 1.3",
+      "cert_public_key": "ECDSA P-256",
+      "checked_at": "2026-12-07T12:57:40+08:00",
+      "method": "go crypto/tls exclusive CurvePreferences",
+      "remote_addr": "198.18.0.1:443"
+    },
+    {
+      "host": "google.com",
+      "support_x25519_mlkem768": true,
+      "support_secp256r1_mlkem768": false,
+      "tls_version": "TLS 1.3",
+      "cert_public_key": "ECDSA P-256",
+      "checked_at": "2026-12-07T12:57:40+08:00",
+      "method": "go crypto/tls exclusive CurvePreferences",
+      "remote_addr": "198.18.0.1:443"
+    },
+    {
+      "host": "openai.com",
+      "support_x25519_mlkem768": true,
+      "support_secp256r1_mlkem768": false,
+      "tls_version": "TLS 1.3",
+      "cert_public_key": "ECDSA P-256",
+      "checked_at": "2026-12-07T12:57:40+08:00",
+      "method": "go crypto/tls exclusive CurvePreferences",
+      "remote_addr": "198.18.0.1:443"
+    },
+    {
+      "host": "apple.com",
+      "support_x25519_mlkem768": true,
+      "support_secp256r1_mlkem768": false,
+      "tls_version": "TLS 1.3",
+      "cert_public_key": "ECDSA P-256",
+      "checked_at": "2026-12-07T12:57:40+08:00",
+      "method": "go crypto/tls exclusive CurvePreferences",
+      "remote_addr": "198.18.0.1:443"
+    },
+    {
+      "host": "x.com",
+      "support_x25519_mlkem768": true,
+      "support_secp256r1_mlkem768": false,
+      "tls_version": "TLS 1.3",
+      "cert_public_key": "RSA 2048",
+      "checked_at": "2026-12-07T12:57:40+08:00",
+      "method": "go crypto/tls exclusive CurvePreferences",
+      "remote_addr": "198.18.0.1:443"
+    },
+    {
+      "host": "news.ycombinator.com",
+      "support_x25519_mlkem768": true,
+      "support_secp256r1_mlkem768": false,
+      "tls_version": "TLS 1.3",
+      "cert_public_key": "ECDSA P-256",
+      "checked_at": "2026-12-07T12:57:40+08:00",
+      "method": "go crypto/tls exclusive CurvePreferences",
+      "remote_addr": "198.18.0.1:443"
+    },
+    {
+      "host": "aws.amazon.com",
+      "support_x25519_mlkem768": true,
+      "support_secp256r1_mlkem768": true,
+      "tls_version": "TLS 1.3",
+      "cert_public_key": "RSA 2048",
+      "checked_at": "2026-12-07T12:57:40+08:00",
+      "method": "go crypto/tls exclusive CurvePreferences",
+      "remote_addr": "198.18.0.1:443"
+    },
+    {
+      "host": "github.com",
+      "support_x25519_mlkem768": false,
+      "support_secp256r1_mlkem768": false,
+      "tls_version": "TLS 1.3",
+      "cert_public_key": "ECDSA P-256",
+      "checked_at": "2026-12-07T12:57:40+08:00",
+      "method": "go crypto/tls exclusive CurvePreferences",
+      "remote_addr": "198.18.0.1:443"
+    },
+    {
+      "host": "v2ex.com",
+      "support_x25519_mlkem768": true,
+      "support_secp256r1_mlkem768": false,
+      "tls_version": "TLS 1.3",
+      "cert_public_key": "ECDSA P-256",
+      "checked_at": "2026-12-07T12:57:40+08:00",
+      "method": "go crypto/tls exclusive CurvePreferences",
+      "remote_addr": "198.18.0.1:443"
+    },
+    {
+      "host": "zhihu.com",
+      "support_x25519_mlkem768": false,
+      "support_secp256r1_mlkem768": false,
+      "tls_version": "TLS 1.2",
+      "cert_public_key": "RSA 2048",
+      "checked_at": "2026-12-07T12:57:40+08:00",
+      "method": "go crypto/tls exclusive CurvePreferences",
+      "remote_addr": "198.18.0.1:443"
+    },
+    {
+      "host": "juejin.cn",
+      "support_x25519_mlkem768": false,
+      "support_secp256r1_mlkem768": false,
+      "tls_version": "TLS 1.3",
+      "cert_public_key": "RSA 2048",
+      "checked_at": "2026-12-07T12:57:40+08:00",
+      "method": "go crypto/tls exclusive CurvePreferences",
+      "remote_addr": "198.18.0.1:443"
+    },
+    {
+      "host": "bilibili.com",
+      "support_x25519_mlkem768": false,
+      "support_secp256r1_mlkem768": false,
+      "tls_version": "TLS 1.3",
+      "cert_public_key": "RSA 2048",
+      "checked_at": "2026-12-07T12:58:03+08:00",
+      "method": "go crypto/tls exclusive CurvePreferences",
+      "remote_addr": "198.18.0.1:443"
+    },
+    {
+      "host": "aliyun.com",
+      "support_x25519_mlkem768": false,
+      "support_secp256r1_mlkem768": false,
+      "tls_version": "TLS 1.2",
+      "cert_public_key": "ECDSA P-256",
+      "checked_at": "2026-12-07T12:57:40+08:00",
+      "method": "go crypto/tls exclusive CurvePreferences",
+      "remote_addr": "198.18.0.1:443"
+    },
+    {
+      "host": "cloud.tencent.com",
+      "support_x25519_mlkem768": false,
+      "support_secp256r1_mlkem768": false,
+      "tls_version": "TLS 1.3",
+      "cert_public_key": "RSA 2048",
+      "checked_at": "2026-12-07T12:57:40+08:00",
+      "method": "go crypto/tls exclusive CurvePreferences",
+      "remote_addr": "198.18.0.1:443"
+    },
+    {
+      "host": "baidu.com",
+      "support_x25519_mlkem768": false,
+      "support_secp256r1_mlkem768": false,
+      "tls_version": "TLS 1.2",
+      "cert_public_key": "RSA 2048",
+      "checked_at": "2026-12-07T12:57:41+08:00",
+      "method": "go crypto/tls exclusive CurvePreferences",
+      "remote_addr": "198.18.0.1:443"
+    },
+    {
+      "host": "taobao.com",
+      "support_x25519_mlkem768": false,
+      "support_secp256r1_mlkem768": false,
+      "tls_version": "TLS 1.3",
+      "cert_public_key": "ECDSA P-256",
+      "checked_at": "2026-12-07T12:57:42+08:00",
+      "method": "go crypto/tls exclusive CurvePreferences",
+      "remote_addr": "198.18.0.1:443"
+    },
+    {
+      "host": "weixin.qq.com",
+      "support_x25519_mlkem768": false,
+      "support_secp256r1_mlkem768": false,
+      "tls_version": "TLS 1.3",
+      "cert_public_key": "RSA 2048",
+      "checked_at": "2026-12-07T12:57:42+08:00",
+      "method": "go crypto/tls exclusive CurvePreferences",
+      "remote_addr": "198.18.0.1:443"
+    },
+    {
+      "host": "deepseek.com",
+      "support_x25519_mlkem768": true,
+      "support_secp256r1_mlkem768": true,
+      "tls_version": "TLS 1.3",
+      "cert_public_key": "RSA 2048",
+      "checked_at": "2026-12-07T12:57:43+08:00",
+      "method": "go crypto/tls exclusive CurvePreferences",
+      "remote_addr": "198.18.0.1:443"
+    },
+    {
+      "host": "qcloud.com",
+      "support_x25519_mlkem768": false,
+      "support_secp256r1_mlkem768": false,
+      "tls_version": "TLS 1.2",
+      "cert_public_key": "RSA 2048",
+      "checked_at": "2026-12-07T12:57:44+08:00",
+      "method": "go crypto/tls exclusive CurvePreferences",
+      "remote_addr": "198.18.0.1:443"
+    },
+    {
+      "host": "huaweicloud.com",
+      "support_x25519_mlkem768": false,
+      "support_secp256r1_mlkem768": false,
+      "tls_version": "TLS 1.2",
+      "cert_public_key": "RSA 3072",
+      "checked_at": "2026-12-07T12:57:44+08:00",
+      "method": "go crypto/tls exclusive CurvePreferences",
+      "remote_addr": "198.18.0.1:443"
+    },
+    {
+      "host": "volcengine.com",
+      "support_x25519_mlkem768": false,
+      "support_secp256r1_mlkem768": false,
+      "tls_version": "TLS 1.3",
+      "cert_public_key": "RSA 2048",
+      "checked_at": "2026-12-07T12:57:45+08:00",
+      "method": "go crypto/tls exclusive CurvePreferences",
+      "remote_addr": "198.18.0.1:443"
+    },
+    {
+      "host": "microsoft.com",
+      "support_x25519_mlkem768": true,
+      "support_secp256r1_mlkem768": true,
+      "tls_version": "TLS 1.3",
+      "cert_public_key": "RSA 2048",
+      "checked_at": "2026-12-07T12:57:45+08:00",
+      "method": "go crypto/tls exclusive CurvePreferences",
+      "remote_addr": "198.18.0.1:443"
+    }
+  ],
+  "source": "local pqscan",
+  "timezone": "Asia/Shanghai"
+}
